@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+:root {
+  --primary-color: #09090b; /* zinc-950 */
+  --text-color: #f4f4f5; /* zinc-50 */
+  --accent-color: #10b981; /* emerald-500 */
+  --accent-alt: #06b6d4; /* cyan-500 */
+  --text-secondary: #a1a1aa; /* zinc-400 */
+  --shadow-color: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+*{
+  user-select: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  margin: 0;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+  padding-top: 0;
+}
+
+/* Landing page padding for fixed header */
+.app-container main {
+  padding-top: 80px;
+}
+
+main {
+  display: block;
+  min-height: 100vh;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header Styles - Now handled by Tailwind in LandingSiteHeader component */
+/* Keeping this section for reference but not applying styles */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-name {
+  color: white;
+  font-weight: 500;
+}
+
+.logout-button {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  font-weight: 600;
+}
+
+.logout-button:hover {
+  background-color: #059669;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Existing page styles */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(100vh - 100px);
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-alt) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: var(--text-secondary);
+}
+
+.cta-button {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  padding: 1rem 2rem;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  display: inline-block;
+}
+
+.cta-button:hover {
+  background-color: #059669;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.getting-started {
+  padding: 4rem 1rem;
+  text-align: center;
+  background-color: rgba(16, 185, 129, 0.02);
+}
+
+.getting-started h2 {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.steps-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.step {
+  background: rgba(16, 185, 129, 0.05);
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 300px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(16, 185, 129, 0.15);
+}
+
+.step-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.step h3 {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.why-choose-us {
+  padding: 4rem 1rem;
+  background-color: rgba(6, 182, 212, 0.02);
+}
+
+.why-choose-us-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.image-container img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.text-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.text-container ul { list-style: none; padding: 0; margin: 0; }
+
+.text-container li {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.text-container li strong { color: var(--accent-color); }
+
+/* Footer */
+.site-footer {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, #09090b 100%);
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(16, 185, 129, 0.1);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.footer-section h4 {
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.footer-section ul { list-style: none; padding: 0; margin: 0; }
+.footer-section a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+.footer-section a:hover {
+  color: var(--accent-color);
+}
+
+.copyright {
+  margin-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .why-choose-us-content { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 2.5rem; }
+  .hero-content p { font-size: 1rem; }
+  .getting-started h2, .text-container h2 { font-size: 2rem; }
+  .steps-container { flex-direction: column; align-items: center; }
+}
+@media (max-width: 576px) {
+  .site-nav { display: none; }
+}
